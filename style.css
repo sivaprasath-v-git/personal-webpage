@@ -1,0 +1,312 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#050816;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+  content:'';
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+  radial-gradient(circle at top left,#7c3aed55,transparent 30%),
+  radial-gradient(circle at bottom right,#2563eb55,transparent 30%);
+  z-index:-2;
+}
+
+/* PARTICLES */
+
+.particles{
+  position:fixed;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.particles span{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:#60a5fa;
+  border-radius:50%;
+  animation:animate 15s linear infinite;
+  bottom:-100px;
+  opacity:0.5;
+}
+
+@keyframes animate{
+  0%{
+    transform:translateY(0) scale(0);
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1);
+  }
+}
+
+/* NAVBAR */
+
+nav{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  padding:20px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,0.2);
+  z-index:1000;
+}
+
+nav h2{
+  color:#60a5fa;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:100px;
+  padding:140px 10%;
+  flex-wrap:wrap;
+}
+
+.hero-left{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+.profile-image{
+  width:340px;
+  height:420px;
+  object-fit:cover;
+  border-radius:25px;
+  border:3px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+  0 0 30px rgba(96,165,250,0.5),
+  0 0 60px rgba(124,58,237,0.3);
+}
+
+.hero-right{
+  flex:1;
+  min-width:300px;
+}
+
+.hero-right h1{
+  font-size:65px;
+  line-height:1.2;
+
+  background:linear-gradient(to right,#60a5fa,#c084fc);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-right h3{
+  margin-top:20px;
+  font-size:30px;
+  color:#d1d5db;
+}
+
+.hero-right p{
+  margin-top:25px;
+  font-size:18px;
+  color:#94a3b8;
+  line-height:1.8;
+}
+
+/* BUTTONS */
+
+.buttons{
+  margin-top:35px;
+  display:flex;
+  gap:20px;
+}
+
+.btn{
+  padding:15px 30px;
+  border-radius:40px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+}
+
+.primary{
+  background:#2563eb;
+}
+
+.secondary{
+  background:#7c3aed;
+}
+
+/* SECTIONS */
+
+section{
+  padding:100px 10%;
+}
+
+.section-title{
+  font-size:42px;
+  margin-bottom:50px;
+  text-align:center;
+  color:#60a5fa;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:30px;
+  border-radius:20px;
+  line-height:1.8;
+}
+
+/* SKILLS */
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+}
+
+.skill{
+  padding:12px 22px;
+  background:#111827;
+  border-radius:30px;
+}
+
+/* TIMELINE */
+
+.timeline{
+  border-left:3px solid #60a5fa;
+  padding-left:30px;
+}
+
+.timeline-item{
+  margin-bottom:40px;
+}
+
+/* CONTACT */
+
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:18px;
+  border:none;
+  border-radius:15px;
+  background:#111827;
+  color:white;
+}
+
+.contact-form button{
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  color:white;
+  cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#020617;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:15px;
+    padding:15px 20px;
+  }
+
+  nav ul{
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    gap:50px;
+    padding:160px 20px 80px;
+  }
+
+  .profile-image{
+    width:250px;
+    height:320px;
+  }
+
+  .hero-right h1{
+    font-size:42px;
+  }
+
+  .hero-right h3{
+    font-size:24px;
+  }
+
+  .buttons{
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .contact-container{
+    grid-template-columns:1fr;
+  }
+
+}
